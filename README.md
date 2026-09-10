@@ -1,0 +1,48 @@
+# Nereus Games — Website
+
+Source, content and assets for the websites operated by
+[Nereus Games](https://github.com/nereus-games).
+
+## Layout
+
+One top-level directory per domain, named after the domain. Inside it, `htdocs/`
+is the document root that gets served, so its contents map directly to URLs.
+
+```
+nereus.games/htdocs/     document root for https://nereus.games
+  assets/                images, audio, video, fonts, design sources
+  content/               editorial text: page copy, posts
+LICENSES/                full text of every license used here
+REUSE.toml               copyright and licensing, declared per path
+CLAUDE.md                working instructions for Claude Code
+```
+
+`nereus.games/` is still empty — the site has not been written yet.
+
+## Running it
+
+Plain static files, nothing to build or install:
+
+```sh
+python3 -m http.server --directory nereus.games/htdocs 8000
+```
+
+## Licensing
+
+Free as in freedom, and decided by directory:
+
+| Path                    | License               |
+| ----------------------- | --------------------- |
+| `assets/`, `content/`   | `LAL-1.3`             |
+| everything else         | `AGPL-3.0-or-later`   |
+
+The AGPL covers use over a network: anyone running a modified version of this
+site owes its users the corresponding source. `LAL-1.3` is the Licence Art Libre;
+the reference text is the French original, with an official English translation
+at <https://artlibre.org/licence/lal/en/>.
+
+Declarations live in [`REUSE.toml`](REUSE.toml) rather than in per-file headers,
+following the [REUSE](https://reuse.software) specification. Check them with
+`pipx run reuse lint`.
+
+Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).

@@ -1,0 +1,25 @@
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Editors
+*.swp
+*~
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Dependencies and build output
+node_modules/
+vendor/
+dist/
+build/
+.cache/
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Local Claude Code settings (not shared)
+.claude/settings.local.json

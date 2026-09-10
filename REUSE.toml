@@ -1,0 +1,20 @@
+version = 1
+SPDX-PackageName = "nereus-games-website"
+SPDX-PackageSupplier = "Organization: Nereus Games"
+SPDX-PackageDownloadLocation = "https://github.com/nereus-games/website"
+
+# Default: everything in this repository is code, licensed under the AGPL.
+[[annotations]]
+path = "**"
+SPDX-FileCopyrightText = "2026 Nereus Games and contributors"
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+
+# Content and assets (text, images, audio, video, fonts we author, game art,
+# design sources) live in dedicated directories and are licensed under the
+# Free Art License. A later annotation wins over an earlier one, so these
+# override the default above.
+[[annotations]]
+path = ["content/**", "assets/**", "**/content/**", "**/assets/**"]
+SPDX-FileCopyrightText = "2026 Nereus Games and contributors"
+SPDX-License-Identifier = "LAL-1.3"
+
