@@ -17,7 +17,8 @@ REUSE.toml               copyright and licensing, declared per path
 CLAUDE.md                working instructions for Claude Code
 ```
 
-`nereus.games/` is still empty — the site has not been written yet.
+For now `nereus.games/` only serves a work-in-progress page while the new site
+is being built.
 
 ## Running it
 
