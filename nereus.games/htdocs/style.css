@@ -1,137 +1,143 @@
-/* Work-in-progress page, shared by /fr/ and /en/.
-   Fonts, colours and header layout follow the upcoming site. */
+/*--
+  © 2026 Nereus Games – http://nereus.games/
+  ❤︎ Sharing is caring. Please share & reuse as you see fit.
+  */
+
+
+/* @group fonts */
 
 @font-face {
-  font-display: swap;
-  font-family: "ng-body";
-  font-style: normal;
-  font-weight: 500;
-  src: url("/assets/fonts/ymr.otf") format("opentype");
-}
-
+  font-display:                 swap;
+  font-family:                  'ng-body';
+  font-style:                   normal;
+  font-weight:                  500;
+  src:                          url('/assets/fonts/ymr.otf')
+                                format('opentype');
+  }
 @font-face {
-  font-display: swap;
-  font-family: "ng-titling";
-  font-style: normal;
-  font-weight: 700;
-  src: url("/assets/fonts/abr.ttf") format("truetype");
-}
+  font-display:                 swap;
+  font-family:                  'ng-titling';
+  font-style:                   normal;
+  font-weight:                  700;
+  src:                          url('/assets/fonts/abr.ttf')
+                                format('truetype');
+  }
+
+/* @end */
+/* @group base */
 
 :root {
-  --ng-body: "ng-body", serif;
-  --ng-titling: "ng-titling", sans-serif;
-  --white: #fff;
-  --navy: #012d6c;
-  --turquoise: #2ba1a1;
-}
-
+  /* fonts */
+  --ng-body:                    'ng-body', serif;
+  --ng-titling:                 'ng-titling', sans-serif;
+  /* colours */
+  --white:                      #FFFFFF;
+  --navy:                       #012D6C;
+  --turquoise:                  #2BA1A1;
+  }
 * {
-  box-sizing: border-box;
-}
+  box-sizing:                   border-box;
+  margin:                       0;
+  padding:                      0;
+  }
+
+/* @end */
+/* @group layout */
 
 body {
-  display: flex;
-  flex-flow: column nowrap;
-  min-height: 100vh;
-  margin: 0;
-  background: var(--white);
-  color: var(--navy);
-  font-family: var(--ng-body);
-  font-weight: 500;
-  line-height: 1.5;
-}
-
-a {
-  color: inherit;
-}
-
-a:focus,
-a:hover {
-  color: var(--turquoise);
-}
-
-/* header: logo left, language choice right */
-
+  display:                      flex;
+  flex-flow:                    column nowrap;
+  min-height:                   100vh;
+  }
+header, nav ul, #socials {
+  display:                      flex;
+  flex-flow:                    row nowrap;
+  justify-content:              space-between;
+  }
 header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1rem;
-}
-
-header img {
-  display: block;
-  width: 8rem;
-  height: auto;
-}
-
-header ul {
-  display: flex;
-  gap: 0.6rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-family: var(--ng-titling);
-  font-size: 0.9rem;
-  font-weight: 700;
-}
-
-header a {
-  text-decoration: none;
-}
-
-header [aria-current] {
-  color: var(--turquoise);
-}
-
-/* main: illustration and message, centred */
-
+  align-items:                  center;
+  padding:                      1rem;
+  & * {
+    list-style:                 none;
+    }
+  & h1 img {
+    display:                    block;
+    max-width:                  8rem;
+    height:                     auto;
+    }
+  }
+nav ul {
+  gap:                          .6rem;
+  }
 main {
-  flex: 1;
-  display: flex;
-  flex-flow: column nowrap;
-  justify-content: center;
-  align-items: center;
-  max-width: 36rem;
-  margin: 0 auto;
-  padding: 0 1.25rem 3rem;
-  text-align: center;
-}
+  flex:                         1;
+  display:                      flex;
+  flex-flow:                    column nowrap;
+  justify-content:              center;
+  align-items:                  center;
+  width:                        min(36rem, 100%);
+  margin:                       0 auto;
+  padding:                      0 1.25rem 3rem;
+  & > img {
+    width:                      100%;
+    max-width:                  28rem;
+    height:                     auto;
+    }
+  & > * + * {
+    margin-top:                 1rem;
+    }
+  & #socials {
+    justify-content:            center;
+    gap:                        1.25rem;
+    margin-top:                 1.5rem;
+    list-style:                 none;
+    & a {
+      display:                  block;
+      padding:                  .25rem;
+      }
+    }
+  }
 
-main > img {
-  display: block;
-  width: 100%;
-  max-width: 28rem;
-  height: auto;
-  margin-bottom: 1.5rem;
-}
+/* @end */
+/* @group theme */
 
+html {
+  background:                   var(--white);
+  color:                        var(--navy);
+  font-family:                  var(--ng-body);
+  font-weight:                  500;
+  line-height:                  1.5;
+  }
+nav {
+  font-family:                  var(--ng-titling);
+  font-size:                    .9rem;
+  font-weight:                  700;
+  & .active {
+    color:                      var(--turquoise);
+    }
+  }
 h1 {
-  margin: 0 0 0.5rem;
-  font-family: var(--ng-titling);
-  font-size: clamp(2rem, 1.4rem + 2.5vw, 3rem);
-  line-height: 1.1;
-}
+  font-family:                  var(--ng-titling);
+  }
+main {
+  text-align:                   center;
+  & h1 {
+    font-size:                  clamp(2rem, 1.4rem + 2.5vw, 3rem);
+    line-height:                1.1;
+    }
+  & p {
+    font-size:                  1.125rem;
+    }
+  & #socials {
+    font-size:                  1.75rem;
+    }
+  }
+a {
+  color:                        inherit;
+  text-decoration:              none;
+  }
+a:focus, a:hover {
+  color:                        var(--turquoise);
+  }
 
-main p {
-  margin: 0;
-  font-size: 1.125rem;
-}
-
-/* social networks */
-
-main ul {
-  display: flex;
-  justify-content: center;
-  gap: 1.25rem;
-  margin: 1.5rem 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: 1.75rem;
-}
-
-main ul a {
-  display: block;
-  padding: 0.25rem;
-  text-decoration: none;
-}
+/* @end */
