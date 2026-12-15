@@ -17,16 +17,21 @@ REUSE.toml               copyright and licensing, declared per path
 CLAUDE.md                working instructions for Claude Code
 ```
 
-For now `nereus.games/` only serves a work-in-progress page while the new site
-is being built.
+For now `nereus.games/` only serves a work-in-progress page, in `fr/` and `en/`,
+while the new site is being built.
 
 ## Running it
 
-Plain static files, nothing to build or install:
+Static files, nothing to build or install. The one exception is `index.php` at
+the root, which sends visitors to `/fr/` or `/en/` according to their browser
+language, so serve the site with PHP to try that redirect:
 
 ```sh
-python3 -m http.server --directory nereus.games/htdocs 8000
+php -S localhost:8000 -t nereus.games/htdocs
 ```
+
+Without PHP, `python3 -m http.server --directory nereus.games/htdocs 8000` serves
+everything else; open `/fr/` or `/en/` directly.
 
 ## Licensing
 
